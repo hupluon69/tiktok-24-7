@@ -48,7 +48,7 @@
     "last_api": 0,
     "last_real": 0,
     "ok": 0,
-    "note": "Cooldown"
+    "note": ""
   },
   "like:7642750193045212424|tikfollowers": {
     "target_id": "like:7642750193045212424",
@@ -65,7 +65,7 @@
     "last_api": 0,
     "last_real": 0,
     "ok": 0,
-    "note": "Không giải được Turnstile human_check (C"
+    "note": ""
   },
   "like:7642750193045212424|tikfames": {
     "target_id": "like:7642750193045212424",
@@ -82,6 +82,6 @@
     "last_api": 0,
     "last_real": 0,
     "ok": 0,
-    "note": "Không giải được Turnstile human_check (C"
+    "note": ""
   }
 }
