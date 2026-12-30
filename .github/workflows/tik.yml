@@ -74,9 +74,9 @@ jobs:
           FL_TURNSTILE_VERBOSE: "1"
         run: |
           echo "=== Bắt đầu chạy ${DURATION} phút (web=${WEB_MODE}) ==="
-          # Gửi SIGINT khi hết giờ để tik.py kích hoạt lưu tik_state.json và xuất ket_qua_tik_*.csv
-          timeout --signal=SIGINT --kill-after=30s "${DURATION}m" \
-            xvfb-run -a python3 -u tik.py \
+          # Gửi SIGINT thẳng vào python3 để tik.py kích hoạt lưu tik_state.json và xuất ket_qua_tik_*.csv
+          xvfb-run -a timeout --signal=SIGINT --kill-after=30s "${DURATION}m" \
+            python3 -u tik.py \
               --web "${WEB_MODE}" \
               --turnstile camoufox \
               --turnstile-workers 1 \
