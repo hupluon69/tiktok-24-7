@@ -1,123 +1,89 @@
-name: TikTok Boost 24/7
+name: TikTok Boost (2 Luong Song Song)
 
 on:
   schedule:
-    # Chạy tự động mỗi 6 tiếng (00:00, 06:00, 12:00, 18:00 UTC)
-    - cron: "0 */6 * * *"
-  workflow_dispatch:
-    inputs:
-      duration_minutes:
-        description: "Thời gian chạy mỗi phiên (phút, tối đa 340)"
-        required: false
-        default: "335"
-      web:
-        description: "Chế độ web (all / tikfollowers / tikfames / leofame)"
-        required: false
-        default: "all"
+    - cron: "0 */6 * * *" # Tự động chạy lại mỗi 6 tiếng
+  workflow_dispatch: # Bấm chạy thủ công trong tab Actions
 
 permissions:
   contents: write
 
 concurrency:
-  group: tik-boost-runner
+  group: tik-boost-2-jobs
   cancel-in-progress: false
 
 jobs:
-  run-tik:
-    runs-on: ubuntu-24.04
+  # LUỒNG 1: Chuyên chạy Leofame (nhẹ, không cài Camoufox, dùng nhiều proxy)
+  leofame:
+    runs-on: ubuntu-latest
     timeout-minutes: 355
-
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Setup Python 3.12
+      - name: Cài Python 3.12
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: "pip"
 
-      - name: Cache Camoufox browser
-        id: cache-camoufox
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/camoufox
-          key: camoufox-linux-${{ runner.os }}-v1
+      - name: Cài thư viện tối thiểu
+        run: pip install -q requests rich
 
-      - name: Install system deps (Xvfb & Firefox libs)
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq xvfb libgtk-3-0 libdbus-glib-1-2 libxt6 libx11-xcb1 libasound2t64 || \
-            sudo apt-get install -y -qq xvfb libgtk-3-0 libdbus-glib-1-2 libxt6 libx11-xcb1 libasound2
-
-      - name: Install Python deps & fetch Camoufox
-        run: |
-          pip install -q -U requests rich "camoufox[geoip]" playwright browserforge
-          if [ "${{ steps.cache-camoufox.outputs.cache-hit }}" != "true" ]; then
-            python3 -m camoufox fetch
-          fi
-
-      - name: Load proxies from Secret (optional)
+      - name: Nạp proxy riêng (nếu có) và lọc proxy miễn phí
         env:
           PROXIES_TXT: ${{ secrets.PROXIES_TXT }}
         run: |
           if [ -n "$PROXIES_TXT" ]; then
-            printf '%s\n' "$PROXIES_TXT" > proxies.txt
+            printf "%s\n" "$PROXIES_TXT" > proxies.txt
+          fi
+          if [ -f "loc_proxy.py" ]; then
+            python loc_proxy.py || true
           fi
 
-      - name: Filter free proxies (loc_proxy.py)
+      - name: Chạy Leofame (5h30)
         run: |
-          if [ -f loc_proxy.py ]; then
-            echo "=== Bắt đầu lọc proxy miễn phí (tối đa 3 phút) ==="
-            timeout 180s python3 -u loc_proxy.py || true
-          fi
+          timeout -s INT 19800 python tik.py --web leofame -m like+view --turnstile off --plain --no-sync -w 120 -c 60 --pace 0 || true
 
-      - name: Run tik.py (graceful SIGINT before 6h limit)
-        env:
-          DURATION: ${{ inputs.duration_minutes || '335' }}
-          WEB_MODE: ${{ inputs.web || 'all' }}
-          TIK_TURNSTILE: camoufox
-          FL_TURNSTILE_VERBOSE: "1"
-        run: |
-          echo "=== Bắt đầu chạy ${DURATION} phút (web=${WEB_MODE}) ==="
-          # Gửi SIGINT thẳng vào python3 để tik.py kích hoạt lưu tik_state.json và xuất ket_qua_tik_*.csv
-          xvfb-run -a timeout --signal=SIGINT --kill-after=30s "${DURATION}m" \
-            python3 -u tik.py \
-              --web "${WEB_MODE}" \
-              --turnstile camoufox \
-              --turnstile-workers 1 \
-              --plain || true
-
-      - name: Cleanup temporary proxy file
-        if: always()
-        run: rm -f proxies.txt
-
-      - name: Upload CSV report as Artifact
-        if: always()
+      - name: Tải CSV kết quả Leofame
         uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: ket-qua-tik-${{ github.run_number }}
+          name: ket-qua-leofame-${{ github.run_number }}
           path: ket_qua_tik_*.csv
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 7
 
-      - name: Save tik_state.json & CSV back to repo
-        if: always()
+  # LUỒNG 2: Chuyên chạy TikFollowers + TikFames (có Camoufox giải Turnstile)
+  tikfollowers-tikfames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Cài Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Cài Xvfb và Camoufox
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb
+          pip install -q requests rich "camoufox[geoip]" playwright browserforge
+          python -m camoufox fetch
 
-          # Chỉ add các file trạng thái & kết quả, không add proxies.txt
-          git add -f tik_state.json tik_token_cache.json 2>/dev/null || true
-          git add -f ket_qua_tik_*.csv 2>/dev/null || true
+      - name: Chạy TikFollowers + TikFames (5h30)
+        run: |
+          xvfb-run -a timeout -s INT 19800 python tik.py --web tikfollowers,tikfames --no-proxy --plain --no-sync -c 4 --pace 0 --turnstile camoufox --turnstile-workers 1 || true
 
-          if git diff --cached --quiet; then
-            echo "Không có thay đổi mới để lưu."
-            exit 0
-          fi
-
-          git commit -m "chore: save state & csv (run #${{ github.run_number }})"
-          # Pull rebase phòng trường hợp bạn vừa sửa tt.txt trong lúc job đang chạy
-          git pull --rebase origin "${{ github.ref_name }}" || true
-          git push origin "HEAD:${{ github.ref_name }}"
+      - name: Tải CSV kết quả TF + FM
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ket-qua-tf-fm-${{ github.run_number }}
+          path: ket_qua_tik_*.csv
+          if-no-files-found: ignore
+          retention-days: 7
