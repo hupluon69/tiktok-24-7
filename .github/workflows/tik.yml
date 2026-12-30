@@ -60,11 +60,12 @@ jobs:
           fi
 
       - name: Load proxies from Secret (optional)
-        if: ${{ secrets.PROXIES_TXT != '' }}
         env:
           PROXIES_TXT: ${{ secrets.PROXIES_TXT }}
         run: |
-          printf '%s\n' "$PROXIES_TXT" > proxies.txt
+          if [ -n "$PROXIES_TXT" ]; then
+            printf '%s\n' "$PROXIES_TXT" > proxies.txt
+          fi
 
       - name: Run tik.py (graceful SIGINT before 6h limit)
         env:
