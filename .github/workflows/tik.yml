@@ -1,0 +1,116 @@
+name: TikTok Boost 24/7
+
+on:
+  schedule:
+    # Chạy tự động mỗi 6 tiếng (00:00, 06:00, 12:00, 18:00 UTC)
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      duration_minutes:
+        description: "Thời gian chạy mỗi phiên (phút, tối đa 340)"
+        required: false
+        default: "335"
+      web:
+        description: "Chế độ web (all / tikfollowers / tikfames / leofame)"
+        required: false
+        default: "all"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tik-boost-runner
+  cancel-in-progress: false
+
+jobs:
+  run-tik:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Cache Camoufox browser
+        id: cache-camoufox
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/camoufox
+          key: camoufox-linux-${{ runner.os }}-v1
+
+      - name: Install system deps (Xvfb & Firefox libs)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgtk-3-0 libdbus-glib-1-2 libxt6 libx11-xcb1 libasound2t64 || \
+            sudo apt-get install -y -qq xvfb libgtk-3-0 libdbus-glib-1-2 libxt6 libx11-xcb1 libasound2
+
+      - name: Install Python deps & fetch Camoufox
+        run: |
+          pip install -q -U requests rich "camoufox[geoip]" playwright browserforge
+          if [ "${{ steps.cache-camoufox.outputs.cache-hit }}" != "true" ]; then
+            python3 -m camoufox fetch
+          fi
+
+      - name: Load proxies from Secret (optional)
+        if: ${{ secrets.PROXIES_TXT != '' }}
+        env:
+          PROXIES_TXT: ${{ secrets.PROXIES_TXT }}
+        run: |
+          printf '%s\n' "$PROXIES_TXT" > proxies.txt
+
+      - name: Run tik.py (graceful SIGINT before 6h limit)
+        env:
+          DURATION: ${{ inputs.duration_minutes || '335' }}
+          WEB_MODE: ${{ inputs.web || 'all' }}
+          TIK_TURNSTILE: camoufox
+          FL_TURNSTILE_VERBOSE: "1"
+        run: |
+          echo "=== Bắt đầu chạy ${DURATION} phút (web=${WEB_MODE}) ==="
+          # Gửi SIGINT khi hết giờ để tik.py kích hoạt lưu tik_state.json và xuất ket_qua_tik_*.csv
+          timeout --signal=SIGINT --kill-after=30s "${DURATION}m" \
+            xvfb-run -a python3 -u tik.py \
+              --web "${WEB_MODE}" \
+              --turnstile camoufox \
+              --turnstile-workers 1 \
+              --plain || true
+
+      - name: Cleanup temporary proxy file
+        if: always()
+        run: rm -f proxies.txt
+
+      - name: Upload CSV report as Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ket-qua-tik-${{ github.run_number }}
+          path: ket_qua_tik_*.csv
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Save tik_state.json & CSV back to repo
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Chỉ add các file trạng thái & kết quả, không add proxies.txt
+          git add -f tik_state.json tik_token_cache.json 2>/dev/null || true
+          git add -f ket_qua_tik_*.csv 2>/dev/null || true
+
+          if git diff --cached --quiet; then
+            echo "Không có thay đổi mới để lưu."
+            exit 0
+          fi
+
+          git commit -m "chore: save state & csv (run #${{ github.run_number }})"
+          # Pull rebase phòng trường hợp bạn vừa sửa tt.txt trong lúc job đang chạy
+          git pull --rebase origin "${{ github.ref_name }}" || true
+          git push origin "HEAD:${{ github.ref_name }}"
