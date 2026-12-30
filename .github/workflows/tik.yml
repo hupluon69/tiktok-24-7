@@ -1,4 +1,4 @@
-name: TikTok Boost (2 Luong - Leofame Clean Proxy + TF/FM)
+name: TikTok Boost (2 Luong - Leofame 10 Proxy Rieng + TF/FM)
 
 on:
   schedule:
@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # LUỒNG 1: Chuyên chạy Leofame (không cài Camoufox, ưu tiên proxy sạch + nhịp nhẹ)
+  # LUỒNG 1: Chuyên chạy Leofame chỉ với 10 proxy riêng (không lọc proxy miễn phí)
   leofame:
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -29,20 +29,20 @@ jobs:
       - name: Cài thư viện tối thiểu
         run: pip install -q requests rich
 
-      - name: Nạp proxy riêng (nếu có) và lọc proxy miễn phí sạch
+      - name: Nạp 10 proxy riêng vào proxies.txt
         env:
           PROXIES_TXT: ${{ secrets.PROXIES_TXT }}
         run: |
-          if [ -n "$PROXIES_TXT" ]; then
-            printf "%s\n" "$PROXIES_TXT" > proxies.txt
+          if [ -z "$PROXIES_TXT" ]; then
+            echo "Thiếu secret PROXIES_TXT" >&2
+            exit 1
           fi
-          if [ -f "loc_proxy.py" ]; then
-            python loc_proxy.py
-          fi
+          printf "%s\n" "$PROXIES_TXT" | sed '/^[[:space:]]*$/d' | head -n 10 > proxies.txt
+          echo "Số proxy riêng đã nạp: $(wc -l < proxies.txt)"
 
-      - name: Chạy Leofame nhịp chống 403 (5h30)
+      - name: Chạy Leofame với 10 proxy riêng (5h30)
         run: |
-          timeout -s INT 19800 python tik.py --web leofame -m like+view --turnstile off --plain --no-sync -w 60 -c 25 --pace 1
+          timeout -s INT 19800 python tik.py --web leofame -m like+view --turnstile off --plain --no-sync -w 10 -c 5 --pace 1
 
       - name: Kiểm tra file CSV Leofame
         if: always()
