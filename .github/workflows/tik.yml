@@ -1,4 +1,4 @@
-name: TikTok Boost (2 Luong - Leofame 10 Proxy Rieng + TF/FM)
+name: TikTok Boost (TikFollowers + TikFames)
 
 on:
   schedule:
@@ -9,59 +9,10 @@ permissions:
   contents: write
 
 concurrency:
-  group: tik-boost-2-jobs
+  group: tik-boost-tf-fm
   cancel-in-progress: false
 
 jobs:
-  # LUỒNG 1: Chuyên chạy Leofame chỉ với 10 proxy riêng (không lọc proxy miễn phí)
-  leofame:
-    runs-on: ubuntu-latest
-    timeout-minutes: 355
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-
-      - name: Cài Python 3.12
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Cài thư viện tối thiểu
-        run: pip install -q requests rich
-
-      - name: Nạp 10 proxy riêng vào proxies.txt
-        env:
-          PROXIES_TXT: ${{ secrets.PROXIES_TXT }}
-        run: |
-          if [ -z "$PROXIES_TXT" ]; then
-            echo "Thiếu secret PROXIES_TXT" >&2
-            exit 1
-          fi
-          printf "%s\n" "$PROXIES_TXT" | sed '/^[[:space:]]*$/d' | head -n 10 > proxies.txt
-          echo "Số proxy riêng đã nạp: $(wc -l < proxies.txt)"
-
-      - name: Chạy Leofame với 10 proxy riêng (5h30)
-        run: |
-          timeout -s INT 19800 python tik.py --web leofame -m like+view --turnstile off --plain --no-sync -w 10 -c 5 --pace 1
-
-      - name: Kiểm tra file CSV Leofame
-        if: always()
-        run: |
-          ls -la
-          find . -maxdepth 3 -name "*ket_qua*" -o -name "*.csv" || true
-
-      - name: Tải CSV kết quả Leofame
-        uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ket-qua-leofame-${{ github.run_number }}
-          path: |
-            ket_qua_tik_*.csv
-            **/*.csv
-          if-no-files-found: ignore
-          retention-days: 7
-
-  # LUỒNG 2: Chạy riêng TikFollowers và TikFames song song (không dính Leofame)
   tikfollowers-tikfames:
     runs-on: ubuntu-latest
     timeout-minutes: 355
