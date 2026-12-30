@@ -1,4 +1,4 @@
-name: TikTok Boost 24/7
+name: TikTok Boost 24/7 (Auto-Retry IP)
 
 on:
   schedule:
@@ -23,10 +23,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  run-tik:
+  attempt-1:
     runs-on: ubuntu-24.04
     timeout-minutes: 355
-
+    outputs:
+      retry: ${{ steps.run_tik.outputs.retry }}
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -66,30 +67,60 @@ jobs:
             printf '%s\n' "$PROXIES_TXT" > proxies.txt
           fi
 
-      - name: Run tik.py (graceful SIGINT before 6h limit)
+      - name: Run tik.py (Lần 1 - tự dừng sớm nếu dính 600010)
+        id: run_tik
         env:
           DURATION: ${{ inputs.duration_minutes || '320' }}
           WEB_MODE: ${{ inputs.web || 'all' }}
           TIK_TURNSTILE: camoufox
           FL_TURNSTILE_VERBOSE: "1"
         run: |
-          echo "=== Bắt đầu chạy ${DURATION} phút (web=${WEB_MODE}) ==="
+          echo "retry=false" >> "$GITHUB_OUTPUT"
+          echo "=== [Lần 1] Bắt đầu chạy ${DURATION} phút (web=${WEB_MODE}) ==="
+          rm -f run.log .need_retry
+
           xvfb-run -a timeout --signal=SIGINT --kill-after=30s "${DURATION}m" \
             python3 -u tik.py \
               --web "${WEB_MODE}" \
               --turnstile camoufox \
               --turnstile-workers 1 \
-              --plain || true
+              --plain > >(tee -a run.log) 2>&1 &
+          MAIN_PID=$!
+
+          # Watchdog: kiểm tra mỗi 30s, dính >= 6 lỗi 600010 mà 0 token -> tự dừng sớm
+          (
+            while kill -0 "$MAIN_PID" 2>/dev/null; do
+              sleep 30
+              ERR_600010=$(grep -c "600010" run.log 2>/dev/null || true)
+              OK_TOKEN=$(grep -c '"status": "token"' run.log 2>/dev/null || true)
+              if [ "${ERR_600010:-0}" -ge 6 ] && [ "${OK_TOKEN:-0}" -eq 0 ]; then
+                echo "=== [WATCHDOG Lần 1] Dính 600010 liên tiếp (${ERR_600010} lần), 0 token -> Dừng sớm để đổi IP ==="
+                touch .need_retry
+                pkill -INT -f "python3 -u tik.py" || true
+                sleep 10
+                kill "$MAIN_PID" 2>/dev/null || true
+                break
+              fi
+            done
+          ) &
+          WATCH_PID=$!
+
+          wait "$MAIN_PID" || true
+          kill "$WATCH_PID" 2>/dev/null || true
+          if [ -f .need_retry ]; then
+            echo "retry=true" >> "$GITHUB_OUTPUT"
+          fi
+          rm -f run.log .need_retry
 
       - name: Cleanup temporary proxy file
         if: always()
         run: rm -f proxies.txt
 
-      - name: Upload CSV report as Artifact
+      - name: Upload CSV report as Artifact (Lần 1)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ket-qua-tik-${{ github.run_number }}
+          name: ket-qua-tik-${{ github.run_number }}-lan1
           path: ket_qua_tik_*.csv
           if-no-files-found: ignore
           retention-days: 14
@@ -105,6 +136,238 @@ jobs:
             echo "Không có thay đổi mới để lưu."
             exit 0
           fi
-          git commit -m "chore: save state & csv (run #${{ github.run_number }})"
+          git commit -m "chore: save state & csv (run #${{ github.run_number }} - lan 1)"
+          git pull --rebase origin "${{ github.ref_name }}" || true
+          git push origin "HEAD:${{ github.ref_name }}"
+
+  attempt-2:
+    needs: attempt-1
+    if: needs.attempt-1.outputs.retry == 'true'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 355
+    outputs:
+      retry: ${{ steps.run_tik.outputs.retry }}
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache Camoufox browser
+        id: cache-camoufox
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/camoufox
+          key: camoufox-linux-${{ runner.os }}-v1
+
+      - name: Install system deps (Xvfb & Firefox libs)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgtk-3-0 libdbus-glib-1-2 libxt6 libx11-xcb1 libasound2t64 || \
+            sudo apt-get install -y -qq xvfb libgtk-3-0 libdbus-glib-1-2 libxt6 libx11-xcb1 libasound2
+
+      - name: Install Python deps & fetch Camoufox
+        run: |
+          pip install -q -U requests rich "camoufox[geoip]" playwright browserforge
+          if [ "${{ steps.cache-camoufox.outputs.cache-hit }}" != "true" ]; then
+            python3 -m camoufox fetch
+          fi
+
+      - name: Load proxies from Secret (optional)
+        env:
+          PROXIES_TXT: ${{ secrets.PROXIES_TXT }}
+        run: |
+          if [ -n "$PROXIES_TXT" ]; then
+            printf '%s\n' "$PROXIES_TXT" > proxies.txt
+          fi
+
+      - name: Run tik.py (Lần 2 - tự dừng sớm nếu dính 600010)
+        id: run_tik
+        env:
+          DURATION: ${{ inputs.duration_minutes || '320' }}
+          WEB_MODE: ${{ inputs.web || 'all' }}
+          TIK_TURNSTILE: camoufox
+          FL_TURNSTILE_VERBOSE: "1"
+        run: |
+          echo "retry=false" >> "$GITHUB_OUTPUT"
+          echo "=== [Lần 2] Bắt đầu chạy ${DURATION} phút (web=${WEB_MODE}) ==="
+          rm -f run.log .need_retry
+
+          xvfb-run -a timeout --signal=SIGINT --kill-after=30s "${DURATION}m" \
+            python3 -u tik.py \
+              --web "${WEB_MODE}" \
+              --turnstile camoufox \
+              --turnstile-workers 1 \
+              --plain > >(tee -a run.log) 2>&1 &
+          MAIN_PID=$!
+
+          # Watchdog: kiểm tra mỗi 30s, dính >= 6 lỗi 600010 mà 0 token -> tự dừng sớm
+          (
+            while kill -0 "$MAIN_PID" 2>/dev/null; do
+              sleep 30
+              ERR_600010=$(grep -c "600010" run.log 2>/dev/null || true)
+              OK_TOKEN=$(grep -c '"status": "token"' run.log 2>/dev/null || true)
+              if [ "${ERR_600010:-0}" -ge 6 ] && [ "${OK_TOKEN:-0}" -eq 0 ]; then
+                echo "=== [WATCHDOG Lần 2] Dính 600010 liên tiếp (${ERR_600010} lần), 0 token -> Dừng sớm để đổi IP ==="
+                touch .need_retry
+                pkill -INT -f "python3 -u tik.py" || true
+                sleep 10
+                kill "$MAIN_PID" 2>/dev/null || true
+                break
+              fi
+            done
+          ) &
+          WATCH_PID=$!
+
+          wait "$MAIN_PID" || true
+          kill "$WATCH_PID" 2>/dev/null || true
+          if [ -f .need_retry ]; then
+            echo "retry=true" >> "$GITHUB_OUTPUT"
+          fi
+          rm -f run.log .need_retry
+
+      - name: Cleanup temporary proxy file
+        if: always()
+        run: rm -f proxies.txt
+
+      - name: Upload CSV report as Artifact (Lần 2)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ket-qua-tik-${{ github.run_number }}-lan2
+          path: ket_qua_tik_*.csv
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Save tik_state.json & CSV back to repo
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f tik_state.json tik_token_cache.json 2>/dev/null || true
+          git add -f ket_qua_tik_*.csv 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Không có thay đổi mới để lưu."
+            exit 0
+          fi
+          git commit -m "chore: save state & csv (run #${{ github.run_number }} - lan 2)"
+          git pull --rebase origin "${{ github.ref_name }}" || true
+          git push origin "HEAD:${{ github.ref_name }}"
+
+  attempt-3:
+    needs: attempt-2
+    if: needs.attempt-2.outputs.retry == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache Camoufox browser
+        id: cache-camoufox
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/camoufox
+          key: camoufox-linux-${{ runner.os }}-v1
+
+      - name: Install system deps (Xvfb & Firefox libs)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgtk-3-0 libdbus-glib-1-2 libxt6 libx11-xcb1 libasound2t64 || \
+            sudo apt-get install -y -qq xvfb libgtk-3-0 libdbus-glib-1-2 libxt6 libx11-xcb1 libasound2
+
+      - name: Install Python deps & fetch Camoufox
+        run: |
+          pip install -q -U requests rich "camoufox[geoip]" playwright browserforge
+          if [ "${{ steps.cache-camoufox.outputs.cache-hit }}" != "true" ]; then
+            python3 -m camoufox fetch
+          fi
+
+      - name: Load proxies from Secret (optional)
+        env:
+          PROXIES_TXT: ${{ secrets.PROXIES_TXT }}
+        run: |
+          if [ -n "$PROXIES_TXT" ]; then
+            printf '%s\n' "$PROXIES_TXT" > proxies.txt
+          fi
+
+      - name: Run tik.py (Lần 3 - tự dừng sớm nếu dính 600010)
+        id: run_tik
+        env:
+          DURATION: ${{ inputs.duration_minutes || '320' }}
+          WEB_MODE: ${{ inputs.web || 'all' }}
+          TIK_TURNSTILE: camoufox
+          FL_TURNSTILE_VERBOSE: "1"
+        run: |
+          echo "=== [Lần 3] Bắt đầu chạy ${DURATION} phút (web=${WEB_MODE}) ==="
+          rm -f run.log .need_retry
+
+          xvfb-run -a timeout --signal=SIGINT --kill-after=30s "${DURATION}m" \
+            python3 -u tik.py \
+              --web "${WEB_MODE}" \
+              --turnstile camoufox \
+              --turnstile-workers 1 \
+              --plain > >(tee -a run.log) 2>&1 &
+          MAIN_PID=$!
+
+          # Watchdog: kiểm tra mỗi 30s, dính >= 6 lỗi 600010 mà 0 token -> tự dừng sớm
+          (
+            while kill -0 "$MAIN_PID" 2>/dev/null; do
+              sleep 30
+              ERR_600010=$(grep -c "600010" run.log 2>/dev/null || true)
+              OK_TOKEN=$(grep -c '"status": "token"' run.log 2>/dev/null || true)
+              if [ "${ERR_600010:-0}" -ge 6 ] && [ "${OK_TOKEN:-0}" -eq 0 ]; then
+                echo "=== [WATCHDOG Lần 3] Dính 600010 liên tiếp (${ERR_600010} lần), 0 token -> Dừng sớm để đổi IP ==="
+                touch .need_retry
+                pkill -INT -f "python3 -u tik.py" || true
+                sleep 10
+                kill "$MAIN_PID" 2>/dev/null || true
+                break
+              fi
+            done
+          ) &
+          WATCH_PID=$!
+
+          wait "$MAIN_PID" || true
+          kill "$WATCH_PID" 2>/dev/null || true
+          rm -f run.log .need_retry
+
+      - name: Cleanup temporary proxy file
+        if: always()
+        run: rm -f proxies.txt
+
+      - name: Upload CSV report as Artifact (Lần 3)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ket-qua-tik-${{ github.run_number }}-lan3
+          path: ket_qua_tik_*.csv
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Save tik_state.json & CSV back to repo
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f tik_state.json tik_token_cache.json 2>/dev/null || true
+          git add -f ket_qua_tik_*.csv 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Không có thay đổi mới để lưu."
+            exit 0
+          fi
+          git commit -m "chore: save state & csv (run #${{ github.run_number }} - lan 3)"
           git pull --rebase origin "${{ github.ref_name }}" || true
           git push origin "HEAD:${{ github.ref_name }}"
