@@ -3,7 +3,7 @@ name: TikTok Boost (TikFollowers + TikFames)
 on:
   schedule:
     - cron: "0 */6 * * *" # Tự động chạy lại mỗi 6 tiếng
-  workflow_dispatch: # Cho phép bấm chạy thủ công trong tab Actions
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -13,9 +13,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  tikfollowers-tikfames:
-    runs-on: ubuntu-latest
+  run-separate:
+    runs-on: ubuntu-24.04
     timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        web: [tikfollowers, tikfames]
+
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -25,34 +30,35 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Cache Camoufox browser
+        id: cache-camoufox
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/camoufox
+          key: camoufox-linux-${{ runner.os }}-v1
+
       - name: Cài Xvfb và Camoufox
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb
           pip install -q requests rich "camoufox[geoip]" playwright browserforge
-          python -m camoufox fetch
+          if [ "${{ steps.cache-camoufox.outputs.cache-hit }}" != "true" ]; then
+            python -m camoufox fetch
+          fi
 
-      - name: Chạy TikFollowers + TikFames riêng biệt (5h30)
+      - name: Chạy ${{ matrix.web }} (5h20)
         run: |
-          xvfb-run -a bash -c '
-            timeout -s INT 19800 python tik.py --web tikfollowers --no-proxy --plain --no-sync -c 2 --pace 0 --turnstile camoufox --turnstile-workers 1 &
-            PID_TF=$!
-            timeout -s INT 19800 python tik.py --web tikfames --no-proxy --plain --no-sync -c 2 --pace 0 --turnstile camoufox --turnstile-workers 1 &
-            PID_FM=$!
-            wait "$PID_TF" "$PID_FM"
-          '
+          xvfb-run -a timeout --signal=SIGINT --kill-after=30s 19200 \
+            python -u tik.py \
+              --web "${{ matrix.web }}" \
+              --no-proxy --plain --no-sync \
+              -c 1 --turnstile camoufox --turnstile-workers 1 || true
 
-      - name: Kiểm tra file CSV TF + FM
-        if: always()
-        run: |
-          ls -la
-          find . -maxdepth 3 -name "*ket_qua*" -o -name "*.csv" || true
-
-      - name: Tải CSV kết quả TF + FM
+      - name: Tải CSV kết quả (${{ matrix.web }})
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ket-qua-tf-fm-${{ github.run_number }}
+          name: ket-qua-${{ matrix.web }}-${{ github.run_number }}
           path: |
             ket_qua_tik_*.csv
             **/*.csv
