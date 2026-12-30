@@ -66,6 +66,13 @@ jobs:
             printf '%s\n' "$PROXIES_TXT" > proxies.txt
           fi
 
+      - name: Filter free proxies (loc_proxy.py)
+        run: |
+          if [ -f loc_proxy.py ]; then
+            echo "=== Bắt đầu lọc proxy miễn phí (tối đa 3 phút) ==="
+            timeout 180s python3 -u loc_proxy.py || true
+          fi
+
       - name: Run tik.py (graceful SIGINT before 6h limit)
         env:
           DURATION: ${{ inputs.duration_minutes || '335' }}
