@@ -37,12 +37,12 @@ jobs:
             printf "%s\n" "$PROXIES_TXT" > proxies.txt
           fi
           if [ -f "loc_proxy.py" ]; then
-            python loc_proxy.py || true
+            python loc_proxy.py
           fi
 
       - name: Chạy Leofame 300 proxy (5h30)
         run: |
-          timeout -s INT 19800 python tik.py --web leofame -m like+view --turnstile off --plain --no-sync -w 200 -c 100 --pace 0 || true
+          timeout -s INT 19800 python tik.py --web leofame -m like+view --turnstile off --plain --no-sync -w 200 -c 100 --pace 0
 
       - name: Tải CSV kết quả Leofame
         uses: actions/upload-artifact@v4
@@ -75,7 +75,7 @@ jobs:
 
       - name: Chạy TikFollowers + TikFames (5h30)
         run: |
-          xvfb-run -a timeout -s INT 19800 python tik.py --web tikfollowers,tikfames --no-proxy --plain --no-sync -c 4 --pace 0 --turnstile camoufox --turnstile-workers 1 || true
+          xvfb-run -a timeout -s INT 19800 python tik.py --web both --no-proxy --plain --no-sync -c 4 --pace 0 --turnstile camoufox --turnstile-workers 1
 
       - name: Tải CSV kết quả TF + FM
         uses: actions/upload-artifact@v4
