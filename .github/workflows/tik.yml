@@ -1,4 +1,4 @@
-name: TikTok Boost 24/7 (Auto-Retry IP)
+name: TikTok Boost 24/7 (WARP + Auto-Retry IP)
 
 on:
   schedule:
@@ -54,7 +54,7 @@ jobs:
 
       - name: Install Python deps & fetch Camoufox
         run: |
-          pip install -q -U requests rich "camoufox[geoip]" playwright browserforge
+          pip install -q -U requests pysocks rich "camoufox[geoip]" playwright browserforge
           if [ "${{ steps.cache-camoufox.outputs.cache-hit }}" != "true" ]; then
             python3 -m camoufox fetch
           fi
@@ -67,7 +67,30 @@ jobs:
             printf '%s\n' "$PROXIES_TXT" > proxies.txt
           fi
 
-      - name: Run tik.py (Lần 1 - tự dừng sớm nếu dính 600010)
+      - name: Setup Cloudflare WARP (SOCKS5 Proxy)
+        run: |
+          curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | sudo gpg --yes --dearmor --output /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
+          echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/cloudflare-client.list
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq cloudflare-warp
+          warp-cli --accept-tos registration new || true
+          warp-cli --accept-tos mode proxy
+          warp-cli --accept-tos proxy port 40000
+          warp-cli --accept-tos connect
+          sleep 4
+          TRACE=$(curl -s --max-time 10 --socks5-hostname 127.0.0.1:40000 https://www.cloudflare.com/cdn-cgi/trace || true)
+          echo "$TRACE" | grep -E "ip=|warp=|loc=" || true
+          if echo "$TRACE" | grep -q "warp=on"; then
+            echo "=== WARP SOCKS5 Proxy đã bật thành công (127.0.0.1:40000) ==="
+            echo "CAMO_PROXY=socks5://127.0.0.1:40000" >> "$GITHUB_ENV"
+            if [ ! -s proxies.txt ]; then
+              echo "socks5h://127.0.0.1:40000" > proxies.txt
+            fi
+          else
+            echo "=== [CẢNH BÁO] Không bật được WARP, chạy fallback IP trực tiếp ==="
+          fi
+
+      - name: Run tik.py (Lần 1 - WARP + tự dừng sớm nếu dính 600010)
         id: run_tik
         env:
           DURATION: ${{ inputs.duration_minutes || '320' }}
@@ -76,7 +99,7 @@ jobs:
           FL_TURNSTILE_VERBOSE: "1"
         run: |
           echo "retry=false" >> "$GITHUB_OUTPUT"
-          echo "=== [Lần 1] Bắt đầu chạy ${DURATION} phút (web=${WEB_MODE}) ==="
+          echo "=== [Lần 1] Bắt đầu chạy ${DURATION} phút (web=${WEB_MODE}, CAMO_PROXY=${CAMO_PROXY:-direct}) ==="
           rm -f run.log .need_retry
 
           xvfb-run -a timeout --signal=SIGINT --kill-after=30s "${DURATION}m" \
@@ -173,7 +196,7 @@ jobs:
 
       - name: Install Python deps & fetch Camoufox
         run: |
-          pip install -q -U requests rich "camoufox[geoip]" playwright browserforge
+          pip install -q -U requests pysocks rich "camoufox[geoip]" playwright browserforge
           if [ "${{ steps.cache-camoufox.outputs.cache-hit }}" != "true" ]; then
             python3 -m camoufox fetch
           fi
@@ -186,7 +209,30 @@ jobs:
             printf '%s\n' "$PROXIES_TXT" > proxies.txt
           fi
 
-      - name: Run tik.py (Lần 2 - tự dừng sớm nếu dính 600010)
+      - name: Setup Cloudflare WARP (SOCKS5 Proxy)
+        run: |
+          curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | sudo gpg --yes --dearmor --output /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
+          echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/cloudflare-client.list
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq cloudflare-warp
+          warp-cli --accept-tos registration new || true
+          warp-cli --accept-tos mode proxy
+          warp-cli --accept-tos proxy port 40000
+          warp-cli --accept-tos connect
+          sleep 4
+          TRACE=$(curl -s --max-time 10 --socks5-hostname 127.0.0.1:40000 https://www.cloudflare.com/cdn-cgi/trace || true)
+          echo "$TRACE" | grep -E "ip=|warp=|loc=" || true
+          if echo "$TRACE" | grep -q "warp=on"; then
+            echo "=== WARP SOCKS5 Proxy đã bật thành công (127.0.0.1:40000) ==="
+            echo "CAMO_PROXY=socks5://127.0.0.1:40000" >> "$GITHUB_ENV"
+            if [ ! -s proxies.txt ]; then
+              echo "socks5h://127.0.0.1:40000" > proxies.txt
+            fi
+          else
+            echo "=== [CẢNH BÁO] Không bật được WARP, chạy fallback IP trực tiếp ==="
+          fi
+
+      - name: Run tik.py (Lần 2 - WARP + tự dừng sớm nếu dính 600010)
         id: run_tik
         env:
           DURATION: ${{ inputs.duration_minutes || '320' }}
@@ -195,7 +241,7 @@ jobs:
           FL_TURNSTILE_VERBOSE: "1"
         run: |
           echo "retry=false" >> "$GITHUB_OUTPUT"
-          echo "=== [Lần 2] Bắt đầu chạy ${DURATION} phút (web=${WEB_MODE}) ==="
+          echo "=== [Lần 2] Bắt đầu chạy ${DURATION} phút (web=${WEB_MODE}, CAMO_PROXY=${CAMO_PROXY:-direct}) ==="
           rm -f run.log .need_retry
 
           xvfb-run -a timeout --signal=SIGINT --kill-after=30s "${DURATION}m" \
@@ -290,7 +336,7 @@ jobs:
 
       - name: Install Python deps & fetch Camoufox
         run: |
-          pip install -q -U requests rich "camoufox[geoip]" playwright browserforge
+          pip install -q -U requests pysocks rich "camoufox[geoip]" playwright browserforge
           if [ "${{ steps.cache-camoufox.outputs.cache-hit }}" != "true" ]; then
             python3 -m camoufox fetch
           fi
@@ -303,7 +349,30 @@ jobs:
             printf '%s\n' "$PROXIES_TXT" > proxies.txt
           fi
 
-      - name: Run tik.py (Lần 3 - tự dừng sớm nếu dính 600010)
+      - name: Setup Cloudflare WARP (SOCKS5 Proxy)
+        run: |
+          curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | sudo gpg --yes --dearmor --output /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
+          echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/cloudflare-client.list
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq cloudflare-warp
+          warp-cli --accept-tos registration new || true
+          warp-cli --accept-tos mode proxy
+          warp-cli --accept-tos proxy port 40000
+          warp-cli --accept-tos connect
+          sleep 4
+          TRACE=$(curl -s --max-time 10 --socks5-hostname 127.0.0.1:40000 https://www.cloudflare.com/cdn-cgi/trace || true)
+          echo "$TRACE" | grep -E "ip=|warp=|loc=" || true
+          if echo "$TRACE" | grep -q "warp=on"; then
+            echo "=== WARP SOCKS5 Proxy đã bật thành công (127.0.0.1:40000) ==="
+            echo "CAMO_PROXY=socks5://127.0.0.1:40000" >> "$GITHUB_ENV"
+            if [ ! -s proxies.txt ]; then
+              echo "socks5h://127.0.0.1:40000" > proxies.txt
+            fi
+          else
+            echo "=== [CẢNH BÁO] Không bật được WARP, chạy fallback IP trực tiếp ==="
+          fi
+
+      - name: Run tik.py (Lần 3 - WARP + tự dừng sớm nếu dính 600010)
         id: run_tik
         env:
           DURATION: ${{ inputs.duration_minutes || '320' }}
@@ -311,7 +380,7 @@ jobs:
           TIK_TURNSTILE: camoufox
           FL_TURNSTILE_VERBOSE: "1"
         run: |
-          echo "=== [Lần 3] Bắt đầu chạy ${DURATION} phút (web=${WEB_MODE}) ==="
+          echo "=== [Lần 3] Bắt đầu chạy ${DURATION} phút (web=${WEB_MODE}, CAMO_PROXY=${CAMO_PROXY:-direct}) ==="
           rm -f run.log .need_retry
 
           xvfb-run -a timeout --signal=SIGINT --kill-after=30s "${DURATION}m" \
