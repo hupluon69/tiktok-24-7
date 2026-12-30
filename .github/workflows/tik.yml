@@ -1,4 +1,4 @@
-name: TikTok Boost (2 Luong - Leofame 300 Proxy + TF/FM)
+name: TikTok Boost (2 Luong - Leofame Clean Proxy + TF/FM)
 
 on:
   schedule:
@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # LUỒNG 1: Chuyên chạy Leofame (không cài Camoufox, tối ưu cho 300 proxy)
+  # LUỒNG 1: Chuyên chạy Leofame (không cài Camoufox, ưu tiên proxy sạch + nhịp nhẹ)
   leofame:
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -29,7 +29,7 @@ jobs:
       - name: Cài thư viện tối thiểu
         run: pip install -q requests rich
 
-      - name: Nạp proxy riêng (nếu có) và lọc proxy miễn phí
+      - name: Nạp proxy riêng (nếu có) và lọc proxy miễn phí sạch
         env:
           PROXIES_TXT: ${{ secrets.PROXIES_TXT }}
         run: |
@@ -40,20 +40,28 @@ jobs:
             python loc_proxy.py
           fi
 
-      - name: Chạy Leofame 300 proxy (5h30)
+      - name: Chạy Leofame nhịp chống 403 (5h30)
         run: |
-          timeout -s INT 19800 python tik.py --web leofame -m like+view --turnstile off --plain --no-sync -w 200 -c 100 --pace 0
+          timeout -s INT 19800 python tik.py --web leofame -m like+view --turnstile off --plain --no-sync -w 60 -c 25 --pace 1
+
+      - name: Kiểm tra file CSV Leofame
+        if: always()
+        run: |
+          ls -la
+          find . -maxdepth 3 -name "*ket_qua*" -o -name "*.csv" || true
 
       - name: Tải CSV kết quả Leofame
         uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ket-qua-leofame-${{ github.run_number }}
-          path: ket_qua_tik_*.csv
+          path: |
+            ket_qua_tik_*.csv
+            **/*.csv
           if-no-files-found: ignore
           retention-days: 7
 
-  # LUỒNG 2: Chuyên chạy TikFollowers + TikFames (có Camoufox giải Turnstile)
+  # LUỒNG 2: Chạy riêng TikFollowers và TikFames song song (không dính Leofame)
   tikfollowers-tikfames:
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -73,15 +81,29 @@ jobs:
           pip install -q requests rich "camoufox[geoip]" playwright browserforge
           python -m camoufox fetch
 
-      - name: Chạy TikFollowers + TikFames (5h30)
+      - name: Chạy TikFollowers + TikFames riêng biệt (5h30)
         run: |
-          xvfb-run -a timeout -s INT 19800 python tik.py --web both --no-proxy --plain --no-sync -c 4 --pace 0 --turnstile camoufox --turnstile-workers 1
+          xvfb-run -a bash -c '
+            timeout -s INT 19800 python tik.py --web tikfollowers --no-proxy --plain --no-sync -c 2 --pace 0 --turnstile camoufox --turnstile-workers 1 &
+            PID_TF=$!
+            timeout -s INT 19800 python tik.py --web tikfames --no-proxy --plain --no-sync -c 2 --pace 0 --turnstile camoufox --turnstile-workers 1 &
+            PID_FM=$!
+            wait "$PID_TF" "$PID_FM"
+          '
+
+      - name: Kiểm tra file CSV TF + FM
+        if: always()
+        run: |
+          ls -la
+          find . -maxdepth 3 -name "*ket_qua*" -o -name "*.csv" || true
 
       - name: Tải CSV kết quả TF + FM
         uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ket-qua-tf-fm-${{ github.run_number }}
-          path: ket_qua_tik_*.csv
+          path: |
+            ket_qua_tik_*.csv
+            **/*.csv
           if-no-files-found: ignore
           retention-days: 7
