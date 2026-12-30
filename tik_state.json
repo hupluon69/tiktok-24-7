@@ -1,0 +1,53 @@
+{
+  "follow:knguyen308|tikfollowers": {
+    "target_id": "follow:knguyen308",
+    "provider": "tikfollowers",
+    "kind": "follow",
+    "raw": "https://www.tiktok.com/@knguyen308?is_from_webapp=1&sender_device=pc",
+    "aweme_id": "",
+    "username": "knguyen308",
+    "base_fl": 459,
+    "cur_fl": 533,
+    "exact_stat": true,
+    "api_total": 174,
+    "real_total": 74,
+    "last_api": 42,
+    "last_real": 21,
+    "ok": 3,
+    "note": ""
+  },
+  "follow:knguyen308|tikfames": {
+    "target_id": "follow:knguyen308",
+    "provider": "tikfames",
+    "kind": "follow",
+    "raw": "https://www.tiktok.com/@knguyen308?is_from_webapp=1&sender_device=pc",
+    "aweme_id": "",
+    "username": "knguyen308",
+    "base_fl": 459,
+    "cur_fl": 533,
+    "exact_stat": true,
+    "api_total": 92,
+    "real_total": 74,
+    "last_api": 29,
+    "last_real": 21,
+    "ok": 3,
+    "note": ""
+  },
+  "follow:knguyen308|leofame": {
+    "target_id": "follow:knguyen308",
+    "provider": "leofame",
+    "kind": "follow",
+    "raw": "https://www.tiktok.com/@knguyen308?is_from_webapp=1&sender_device=pc",
+    "aweme_id": "",
+    "username": "knguyen308",
+    "base_fl": 459,
+    "cur_fl": 533,
+    "exact_stat": true,
+    "api_total": 0,
+    "real_total": 74,
+    "last_api": 0,
+    "last_real": 0,
+    "ok": 0,
+    "note": "Cooldown"
+  }
+}
