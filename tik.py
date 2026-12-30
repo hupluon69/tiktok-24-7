@@ -1517,11 +1517,23 @@ def _camo_worker_loop(q):
     def launch():
         nonlocal cm, browser, page, current_url
         headless = os.environ.get("FL_CAMOUFOX_HEADLESS", "").strip().lower() in ("1", "true", "yes", "on")
-        cm = Camoufox(headless=headless, os=["linux"], humanize=True)
+        camo_proxy = os.environ.get("CAMO_PROXY", "").strip()
+        kwargs = {"headless": headless, "os": ["linux"], "humanize": True}
+        if camo_proxy:
+            u = urlparse(camo_proxy)
+            server = f"{u.scheme}://{u.hostname}:{u.port}" if u.port else f"{u.scheme}://{u.hostname}"
+            p_cfg = {"server": server}
+            if u.username:
+                p_cfg["username"] = u.username
+            if u.password:
+                p_cfg["password"] = u.password
+            kwargs["proxy"] = p_cfg
+            kwargs["geoip"] = True
+        cm = Camoufox(**kwargs)
         browser = cm.__enter__()
         page = browser.new_page()
         current_url = ""
-        _camo_log("mở Camoufox (worker thread)")
+        _camo_log("mở Camoufox (worker thread)" + (f" [proxy={camo_proxy}]" if camo_proxy else ""))
 
     while True:
         try:
