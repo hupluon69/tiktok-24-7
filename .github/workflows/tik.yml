@@ -1,9 +1,9 @@
-name: TikTok Boost (2 Luong Song Song)
+name: TikTok Boost (2 Luong - Leofame 300 Proxy + TF/FM)
 
 on:
   schedule:
     - cron: "0 */6 * * *" # Tự động chạy lại mỗi 6 tiếng
-  workflow_dispatch: # Bấm chạy thủ công trong tab Actions
+  workflow_dispatch: # Cho phép bấm chạy thủ công trong tab Actions
 
 permissions:
   contents: write
@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # LUỒNG 1: Chuyên chạy Leofame (nhẹ, không cài Camoufox, dùng nhiều proxy)
+  # LUỒNG 1: Chuyên chạy Leofame (không cài Camoufox, tối ưu cho 300 proxy)
   leofame:
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -41,9 +41,9 @@ jobs:
             python loc_proxy.py || true
           fi
 
-      - name: Chạy Leofame (5h30)
+      - name: Chạy Leofame 300 proxy (5h30)
         run: |
-          timeout -s INT 19800 python tik.py --web leofame -m like+view --turnstile off --plain --no-sync -w 120 -c 60 --pace 0 || true
+          timeout -s INT 19800 python tik.py --web leofame -m like+view --turnstile off --plain --no-sync -w 200 -c 100 --pace 0 || true
 
       - name: Tải CSV kết quả Leofame
         uses: actions/upload-artifact@v4
