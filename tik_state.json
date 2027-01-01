@@ -7,14 +7,14 @@
     "aweme_id": "",
     "username": "knguyen308",
     "base_fl": 1224,
-    "cur_fl": 1224,
+    "cur_fl": 2228,
     "exact_stat": true,
     "api_total": 0,
-    "real_total": 0,
+    "real_total": 1004,
     "last_api": 0,
     "last_real": 0,
     "ok": 0,
-    "note": ""
+    "note": "Chờ 45s"
   },
   "follow:knguyen308|tikfames": {
     "target_id": "follow:knguyen308",
@@ -24,14 +24,14 @@
     "aweme_id": "",
     "username": "knguyen308",
     "base_fl": 1224,
-    "cur_fl": 1224,
+    "cur_fl": 2228,
     "exact_stat": true,
     "api_total": 0,
-    "real_total": 0,
+    "real_total": 1004,
     "last_api": 0,
     "last_real": 0,
     "ok": 0,
-    "note": ""
+    "note": "Chờ 45s"
   },
   "follow:knguyen308|leofame": {
     "target_id": "follow:knguyen308",
@@ -41,14 +41,14 @@
     "aweme_id": "",
     "username": "knguyen308",
     "base_fl": 1224,
-    "cur_fl": 1224,
+    "cur_fl": 2228,
     "exact_stat": true,
     "api_total": 0,
-    "real_total": 0,
+    "real_total": 1004,
     "last_api": 0,
     "last_real": 0,
     "ok": 0,
-    "note": ""
+    "note": "Cooldown"
   },
   "like:7642750193045212424|tikfollowers": {
     "target_id": "like:7642750193045212424",
@@ -58,14 +58,14 @@
     "aweme_id": "7642750193045212424",
     "username": "knguyen308",
     "base_fl": 491,
-    "cur_fl": 491,
+    "cur_fl": 485,
     "exact_stat": true,
     "api_total": 0,
     "real_total": 0,
     "last_api": 0,
     "last_real": 0,
     "ok": 0,
-    "note": ""
+    "note": "Chờ 45s"
   },
   "like:7642750193045212424|tikfames": {
     "target_id": "like:7642750193045212424",
@@ -75,13 +75,13 @@
     "aweme_id": "7642750193045212424",
     "username": "knguyen308",
     "base_fl": 491,
-    "cur_fl": 491,
+    "cur_fl": 485,
     "exact_stat": true,
     "api_total": 0,
     "real_total": 0,
     "last_api": 0,
     "last_real": 0,
     "ok": 0,
-    "note": ""
+    "note": "Chờ 45s"
   }
 }

@@ -1,112 +1,202 @@
 {
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@45.38.107.97:6014": {
-    "token": "t1.t3d706d76.tools.tqy6vh.ASXjnh7FqFosdsMy8A9J3CYWjukxlWMrJKNkTscCuqw",
-    "expires_at": 1798784273.281701,
-    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
+    "token": "",
+    "expires_at": 0.0,
+    "sitekey": "",
     "cookies": {},
-    "cool_until": 0.0,
-    "cool_reason": "",
+    "cool_until": 1798814810.024727,
+    "cool_reason": "HTTPSConnectionPool(host='tikfollowers.com', port=443): Read timed out. (read timeout=10.0)",
     "fail_level": 0,
-    "saved_at": 1798782533.2817047
+    "saved_at": 1798814765.0247316
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@45.38.107.97:6014": {
-    "token": "t1.d1.tools.tqy6vh.-m63dHJYADvc1zFhk02ELd_iKkkH4jNdFmEqQH0KyEM",
-    "expires_at": 1798784273.8887405,
-    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
+    "token": "",
+    "expires_at": 0.0,
+    "sitekey": "",
     "cookies": {},
-    "cool_until": 0.0,
-    "cool_reason": "",
+    "cool_until": 1798814820.6055832,
+    "cool_reason": "HTTPSConnectionPool(host='tikfames.com', port=443): Read timed out. (read timeout=10.0)",
     "fail_level": 0,
-    "saved_at": 1798782533.888745
+    "saved_at": 1798814775.6055906
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@38.154.185.97:6370": {
-    "token": "t1.t3d706d76.tools.tqy6vi.QIIo9j63zim3moUFBeBOzYVyZeSR8WEOINHb52huU98",
-    "expires_at": 1798784274.8280022,
-    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
+    "token": "",
+    "expires_at": 0.0,
+    "sitekey": "",
     "cookies": {},
-    "cool_until": 0.0,
-    "cool_reason": "",
+    "cool_until": 1798814866.0814347,
+    "cool_reason": "HTTPSConnectionPool(host='tikfollowers.com', port=443): Read timed out. (read timeout=10.0)",
     "fail_level": 0,
-    "saved_at": 1798782534.8280046
+    "saved_at": 1798814821.081442
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@198.46.161.42:5092": {
-    "token": "t1.t3d706d76.tools.tqy6vm.JH4oqfLNHd20z3BzWOYKJZkdBm22ioJdpTQIlcSGQgw",
-    "expires_at": 1798784279.0376258,
-    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
+    "token": "",
+    "expires_at": 0.0,
+    "sitekey": "",
     "cookies": {},
-    "cool_until": 0.0,
-    "cool_reason": "",
+    "cool_until": 1798814866.394427,
+    "cool_reason": "HTTPSConnectionPool(host='tikfollowers.com', port=443): Read timed out. (read timeout=10.0)",
     "fail_level": 0,
-    "saved_at": 1798782539.0376291
+    "saved_at": 1798814821.3944354
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@38.154.185.97:6370": {
-    "token": "t1.d1.tools.tqvaau.zX_EQNXn7DtWQnW2KWb7Gz1HYT-Mzz3lHUQ1ODesBlU",
-    "expires_at": 1798648746.3562317,
-    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
+    "token": "",
+    "expires_at": 0.0,
+    "sitekey": "",
     "cookies": {},
-    "cool_until": 0.0,
-    "cool_reason": "",
+    "cool_until": 1798814876.6724508,
+    "cool_reason": "HTTPSConnectionPool(host='tikfames.com', port=443): Read timed out. (read timeout=10.0)",
     "fail_level": 0,
-    "saved_at": 1798647006.3562367
+    "saved_at": 1798814831.6724582
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@198.46.161.42:5092": {
-    "token": "t1.d1.tools.tqvabo.wRI-DMm_qjR8fPvoBeeskW9jAmZYpE0l4gDgd2nKKEM",
-    "expires_at": 1798648776.4835978,
-    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
+    "token": "",
+    "expires_at": 0.0,
+    "sitekey": "",
     "cookies": {},
-    "cool_until": 0.0,
-    "cool_reason": "",
+    "cool_until": 1798814877.0487082,
+    "cool_reason": "HTTPSConnectionPool(host='tikfames.com', port=443): Read timed out. (read timeout=10.0)",
     "fail_level": 0,
-    "saved_at": 1798647036.4836028
+    "saved_at": 1798814832.0487165
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@64.137.10.153:5803": {
-    "token": "t1.t3d706d76.tools.tqvaey.1JLtyRH5XAWQH3V0YYYPs0qXwSewgWEw_KBF4BQFFJE",
-    "expires_at": 1798648894.766546,
-    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
+    "token": "",
+    "expires_at": 0.0,
+    "sitekey": "",
     "cookies": {},
-    "cool_until": 0.0,
-    "cool_reason": "",
+    "cool_until": 1798814916.0265527,
+    "cool_reason": "HTTP 502 {\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/\",\"",
     "fail_level": 0,
-    "saved_at": 1798647154.76655
+    "saved_at": 1798814871.0265563
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@64.137.10.153:5803": {
-    "token": "t1.d1.tools.tqvaey.fZpIExXJLXQgBelUVg2HWozCPl8Oxwew6KpqiDEvnSA",
-    "expires_at": 1798648894.7779229,
-    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
+    "token": "",
+    "expires_at": 0.0,
+    "sitekey": "",
     "cookies": {},
-    "cool_until": 0.0,
-    "cool_reason": "",
+    "cool_until": 1798814933.459474,
+    "cool_reason": "HTTPSConnectionPool(host='tikfames.com', port=443): Read timed out. (read timeout=10.0)",
     "fail_level": 0,
-    "saved_at": 1798647154.7779264
+    "saved_at": 1798814888.4594824
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@104.239.107.47:5699": {
-    "token": "t1.t3d706d76.tools.tqvaf8.ilWUAlM9wQ0YYcSKC6uR2V24tR90HdkjVobzDuftITg",
-    "expires_at": 1798648904.1101413,
-    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
+    "token": "",
+    "expires_at": 0.0,
+    "sitekey": "",
     "cookies": {},
-    "cool_until": 0.0,
-    "cool_reason": "",
+    "cool_until": 1798814979.0518284,
+    "cool_reason": "HTTPSConnectionPool(host='tikfollowers.com', port=443): Read timed out. (read timeout=10.0)",
     "fail_level": 0,
-    "saved_at": 1798647164.110148
+    "saved_at": 1798814934.051837
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@104.164.49.38:7693": {
-    "token": "t1.d1.tools.tqvaf8.3XFwLcT_Tl6zvmYXPy56Kr3JeDjTr16jHmWVR9JUs30",
-    "expires_at": 1798648904.3083403,
-    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
+    "token": "",
+    "expires_at": 0.0,
+    "sitekey": "",
     "cookies": {},
-    "cool_until": 0.0,
-    "cool_reason": "",
+    "cool_until": 1798814933.492473,
+    "cool_reason": "HTTPSConnectionPool(host='tikfames.com', port=443): Read timed out. (read timeout=10.0)",
     "fail_level": 0,
-    "saved_at": 1798647164.3083446
+    "saved_at": 1798814888.4924767
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@23.229.19.94:8689": {
-    "token": "t1.t3d706d76.tools.tqvak4.A6so6BvGY76gt-WNOAHkeZgh7bM26ZtXdiki5v3NvVk",
-    "expires_at": 1798649081.0766299,
+    "token": "",
+    "expires_at": 0.0,
+    "sitekey": "",
+    "cookies": {},
+    "cool_until": 1798815035.2656639,
+    "cool_reason": "HTTPSConnectionPool(host='tikfollowers.com', port=443): Read timed out. (read timeout=10.0)",
+    "fail_level": 0,
+    "saved_at": 1798814990.26567
+  },
+  "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@104.164.49.38:7693": {
+    "token": "",
+    "expires_at": 0.0,
+    "sitekey": "",
+    "cookies": {},
+    "cool_until": 1798814922.7828188,
+    "cool_reason": "HTTPSConnectionPool(host='tikfollowers.com', port=443): Read timed out. (read timeout=10.0)",
+    "fail_level": 0,
+    "saved_at": 1798814877.7828255
+  },
+  "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@23.26.71.145:5628": {
+    "token": "t1.t3d706d76.tools.tqyvv8.DxAwFDSwNxIIGaVkzPK48ZvQgdxGKIAY47EF6II8fPw",
+    "expires_at": 1798816665.063924,
     "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
     "cookies": {},
     "cool_until": 0.0,
     "cool_reason": "",
     "fail_level": 0,
-    "saved_at": 1798647341.0766335
+    "saved_at": 1798814925.0639293
+  },
+  "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@23.26.71.145:5628": {
+    "token": "t1.d1.tools.tqyvvj.uTsEqpVdVVcp6ehf2uWXh0T0joF0SZxXTf00j5rA9Cc",
+    "expires_at": 1798816675.32605,
+    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
+    "cookies": {},
+    "cool_until": 0.0,
+    "cool_reason": "",
+    "fail_level": 0,
+    "saved_at": 1798814935.3260572
+  },
+  "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@104.239.107.47:5699": {
+    "token": "t1.d1.tools.tqyvvj.5Ny4PZXELSXn0p-1qm3p4Okwql26Az7z1sU0-QJNG3U",
+    "expires_at": 1798816675.450682,
+    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
+    "cookies": {},
+    "cool_until": 0.0,
+    "cool_reason": "",
+    "fail_level": 0,
+    "saved_at": 1798814935.4506857
+  },
+  "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@2.57.20.2:6983": {
+    "token": "t1.t3d706d76.tools.tqyvyc.l52s2Sl82NRCzJ3p5q6FjD7N-4Ah_m7t5w9hD1l1EDA",
+    "expires_at": 1798816776.5075994,
+    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
+    "cookies": {},
+    "cool_until": 0.0,
+    "cool_reason": "",
+    "fail_level": 0,
+    "saved_at": 1798815036.5076034
+  },
+  "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@23.229.19.94:8689": {
+    "token": "",
+    "expires_at": 0.0,
+    "sitekey": "",
+    "cookies": {},
+    "cool_until": 1798814764.0235243,
+    "cool_reason": "HTTPSConnectionPool(host='tikfames.com', port=443): Read timed out. (read timeout=10.0)",
+    "fail_level": 0,
+    "saved_at": 1798814719.0235295
+  },
+  "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@2.57.20.2:6983": {
+    "token": "",
+    "expires_at": 0.0,
+    "sitekey": "",
+    "cookies": {},
+    "cool_until": 1798814763.9924862,
+    "cool_reason": "HTTPSConnectionPool(host='tikfames.com', port=443): Read timed out. (read timeout=10.0)",
+    "fail_level": 0,
+    "saved_at": 1798814718.992494
+  },
+  "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@198.154.89.151:6242": {
+    "token": "",
+    "expires_at": 0.0,
+    "sitekey": "",
+    "cookies": {},
+    "cool_until": 1798814809.619399,
+    "cool_reason": "HTTPSConnectionPool(host='tikfollowers.com', port=443): Read timed out. (read timeout=10.0)",
+    "fail_level": 0,
+    "saved_at": 1798814764.6194057
+  },
+  "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@198.154.89.151:6242": {
+    "token": "",
+    "expires_at": 0.0,
+    "sitekey": "",
+    "cookies": {},
+    "cool_until": 1798814820.0938687,
+    "cool_reason": "HTTPSConnectionPool(host='tikfames.com', port=443): Read timed out. (read timeout=10.0)",
+    "fail_level": 0,
+    "saved_at": 1798814775.093875
   }
 }
