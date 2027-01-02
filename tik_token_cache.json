@@ -1,43 +1,43 @@
 {
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@45.38.107.97:6014": {
-    "token": "",
-    "expires_at": 0.0,
-    "sitekey": "",
+    "token": "t1.t3d706d76.tools.tr0m5v.GT_UWr4pA4h_ugcpeh0CM9U_7w7bQelmAEJEpr1NqDs",
+    "expires_at": 1798897399.9724905,
+    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
     "cookies": {},
-    "cool_until": 1798868717.5470107,
-    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
-    "fail_level": 5,
-    "saved_at": 1798866907.0757465
+    "cool_until": 0.0,
+    "cool_reason": "",
+    "fail_level": 0,
+    "saved_at": 1798895659.9724963
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@45.38.107.97:6014": {
-    "token": "",
-    "expires_at": 0.0,
-    "sitekey": "",
+    "token": "t1.d1.tools.tr0m5w.G-4N-_CMSqgb8vUlnvtLGbMNepY6pps6GN8-y41RsjA",
+    "expires_at": 1798897400.980907,
+    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
     "cookies": {},
-    "cool_until": 1798868710.1614976,
-    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
-    "fail_level": 5,
-    "saved_at": 1798866907.64974
+    "cool_until": 0.0,
+    "cool_reason": "",
+    "fail_level": 0,
+    "saved_at": 1798895660.980912
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@38.154.185.97:6370": {
-    "token": "",
-    "expires_at": 0.0,
-    "sitekey": "",
+    "token": "t1.t3d706d76.tools.tr0m5y.65YgR2HGLwNE0d2HW6SdQVMHBrGpdMoJCQo5XlEh-9k",
+    "expires_at": 1798897402.5626464,
+    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
     "cookies": {},
-    "cool_until": 1798868720.1122584,
-    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
-    "fail_level": 5,
-    "saved_at": 1798866908.9009047
+    "cool_until": 0.0,
+    "cool_reason": "",
+    "fail_level": 0,
+    "saved_at": 1798895662.5626495
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@198.46.161.42:5092": {
-    "token": "",
-    "expires_at": 0.0,
-    "sitekey": "",
+    "token": "t1.t3d706d76.tools.tr0m5y.BrCxOkVecduOWf_dGgboYrqvwRfPO6DMMd7XBWnSuxo",
+    "expires_at": 1798897402.9661953,
+    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
     "cookies": {},
-    "cool_until": 1798870512.2466424,
-    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
-    "fail_level": 5,
-    "saved_at": 1798868711.5637903
+    "cool_until": 0.0,
+    "cool_reason": "",
+    "fail_level": 0,
+    "saved_at": 1798895662.9661982
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@38.154.185.97:6370": {
     "token": "",
