@@ -4,180 +4,180 @@
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798858157.2504606,
+    "cool_until": 1798868717.5470107,
     "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
-    "fail_level": 4,
-    "saved_at": 1798856348.548994
+    "fail_level": 5,
+    "saved_at": 1798866907.0757465
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@45.38.107.97:6014": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798858140.9406142,
+    "cool_until": 1798868710.1614976,
     "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
-    "fail_level": 4,
-    "saved_at": 1798856340.3877838
+    "fail_level": 5,
+    "saved_at": 1798866907.64974
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@38.154.185.97:6370": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798859968.8756618,
+    "cool_until": 1798868720.1122584,
     "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
-    "fail_level": 4,
-    "saved_at": 1798858158.5312023
+    "fail_level": 5,
+    "saved_at": 1798866908.9009047
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@198.46.161.42:5092": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798859966.03643,
+    "cool_until": 1798870512.2466424,
     "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
-    "fail_level": 4,
-    "saved_at": 1798858158.682039
+    "fail_level": 5,
+    "saved_at": 1798868711.5637903
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@38.154.185.97:6370": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798859946.928865,
+    "cool_until": 1798868721.5645366,
     "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
-    "fail_level": 4,
-    "saved_at": 1798858142.3824759
+    "fail_level": 5,
+    "saved_at": 1798866909.0585446
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@198.46.161.42:5092": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798859943.1511333,
+    "cool_until": 1798870516.5306637,
     "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
-    "fail_level": 4,
-    "saved_at": 1798858142.6518872
+    "fail_level": 5,
+    "saved_at": 1798868711.2428217
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@64.137.10.153:5803": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798861776.8799942,
+    "cool_until": 1798872315.1140032,
     "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
-    "fail_level": 4,
-    "saved_at": 1798859970.543204
+    "fail_level": 5,
+    "saved_at": 1798870513.9885044
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@64.137.10.153:5803": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798861755.7536519,
+    "cool_until": 1798872329.229129,
     "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
-    "fail_level": 4,
-    "saved_at": 1798859948.6647286
+    "fail_level": 5,
+    "saved_at": 1798870518.1220045
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@104.239.107.47:5699": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798863580.2769077,
+    "cool_until": 1798874135.5516267,
     "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
-    "fail_level": 4,
-    "saved_at": 1798861778.1937256
+    "fail_level": 5,
+    "saved_at": 1798872325.6615458
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@104.164.49.38:7693": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798861756.3684106,
+    "cool_until": 1798872328.420167,
     "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
-    "fail_level": 4,
-    "saved_at": 1798859948.6276429
+    "fail_level": 5,
+    "saved_at": 1798870517.9611232
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@23.229.19.94:8689": {
-    "token": "",
-    "expires_at": 0.0,
-    "sitekey": "",
+    "token": "t1.t3d706d76.tools.tr05k1.CK_IBdoPeBr1dNqyGAPETHNDirUC5m_NanHTbzOUNYg",
+    "expires_at": 1798875877.3250616,
+    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
     "cookies": {},
-    "cool_until": 1798865393.1941428,
-    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
-    "fail_level": 4,
-    "saved_at": 1798863588.4189446
+    "cool_until": 0.0,
+    "cool_reason": "",
+    "fail_level": 0,
+    "saved_at": 1798874137.3250678
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@104.164.49.38:7693": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798861773.6307547,
+    "cool_until": 1798872324.0622225,
     "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
-    "fail_level": 4,
-    "saved_at": 1798859970.332739
+    "fail_level": 5,
+    "saved_at": 1798870514.0872931
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@23.26.71.145:5628": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798863587.1161537,
+    "cool_until": 1798874130.5425458,
     "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
-    "fail_level": 4,
-    "saved_at": 1798861778.266772
+    "fail_level": 5,
+    "saved_at": 1798872325.6923423
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@23.26.71.145:5628": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798863559.602304,
+    "cool_until": 1798874141.0383615,
     "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
-    "fail_level": 4,
-    "saved_at": 1798861757.9918795
+    "fail_level": 5,
+    "saved_at": 1798872330.5255587
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@104.239.107.47:5699": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798863569.7310708,
+    "cool_until": 1798874139.297456,
     "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
-    "fail_level": 4,
-    "saved_at": 1798861757.9069755
+    "fail_level": 5,
+    "saved_at": 1798872330.5462224
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@2.57.20.2:6983": {
-    "token": "",
-    "expires_at": 0.0,
-    "sitekey": "",
+    "token": "t1.t3d706d76.tools.tr05k1.QGH_gUQlJnxo0VK0k2qNVyQksr87OSIF4kQg2nrGLrg",
+    "expires_at": 1798875877.486288,
+    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
     "cookies": {},
-    "cool_until": 1798865395.099852,
-    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
-    "fail_level": 4,
-    "saved_at": 1798863588.5545583
+    "cool_until": 0.0,
+    "cool_reason": "",
+    "fail_level": 0,
+    "saved_at": 1798874137.4862947
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@23.229.19.94:8689": {
-    "token": "",
-    "expires_at": 0.0,
-    "sitekey": "",
+    "token": "t1.d1.tools.tr05k6.CBqZulDRepJf3XErk-Jolh3xjv75_TEiz0iaL10eMAU",
+    "expires_at": 1798875882.956597,
+    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
     "cookies": {},
-    "cool_until": 1798865380.5154364,
-    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
-    "fail_level": 4,
-    "saved_at": 1798863571.3014884
+    "cool_until": 0.0,
+    "cool_reason": "",
+    "fail_level": 0,
+    "saved_at": 1798874142.956601
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@2.57.20.2:6983": {
-    "token": "",
-    "expires_at": 0.0,
-    "sitekey": "",
+    "token": "t1.d1.tools.tr05k6.Th6oLTnUPXLTrA1I_ZfTBVaKKgMs2KigP_QDguJXVpA",
+    "expires_at": 1798875882.7989514,
+    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
     "cookies": {},
-    "cool_until": 1798865375.2691076,
-    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
-    "fail_level": 4,
-    "saved_at": 1798863571.642244
+    "cool_until": 0.0,
+    "cool_reason": "",
+    "fail_level": 0,
+    "saved_at": 1798874142.7989557
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@198.154.89.151:6242": {
     "token": "",
