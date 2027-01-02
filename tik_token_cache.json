@@ -4,199 +4,199 @@
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798814810.024727,
-    "cool_reason": "HTTPSConnectionPool(host='tikfollowers.com', port=443): Read timed out. (read timeout=10.0)",
-    "fail_level": 0,
-    "saved_at": 1798814765.0247316
+    "cool_until": 1798858157.2504606,
+    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
+    "fail_level": 4,
+    "saved_at": 1798856348.548994
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@45.38.107.97:6014": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798814820.6055832,
-    "cool_reason": "HTTPSConnectionPool(host='tikfames.com', port=443): Read timed out. (read timeout=10.0)",
-    "fail_level": 0,
-    "saved_at": 1798814775.6055906
+    "cool_until": 1798858140.9406142,
+    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
+    "fail_level": 4,
+    "saved_at": 1798856340.3877838
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@38.154.185.97:6370": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798814866.0814347,
-    "cool_reason": "HTTPSConnectionPool(host='tikfollowers.com', port=443): Read timed out. (read timeout=10.0)",
-    "fail_level": 0,
-    "saved_at": 1798814821.081442
+    "cool_until": 1798859968.8756618,
+    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
+    "fail_level": 4,
+    "saved_at": 1798858158.5312023
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@198.46.161.42:5092": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798814866.394427,
-    "cool_reason": "HTTPSConnectionPool(host='tikfollowers.com', port=443): Read timed out. (read timeout=10.0)",
-    "fail_level": 0,
-    "saved_at": 1798814821.3944354
+    "cool_until": 1798859966.03643,
+    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
+    "fail_level": 4,
+    "saved_at": 1798858158.682039
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@38.154.185.97:6370": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798814876.6724508,
-    "cool_reason": "HTTPSConnectionPool(host='tikfames.com', port=443): Read timed out. (read timeout=10.0)",
-    "fail_level": 0,
-    "saved_at": 1798814831.6724582
+    "cool_until": 1798859946.928865,
+    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
+    "fail_level": 4,
+    "saved_at": 1798858142.3824759
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@198.46.161.42:5092": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798814877.0487082,
-    "cool_reason": "HTTPSConnectionPool(host='tikfames.com', port=443): Read timed out. (read timeout=10.0)",
-    "fail_level": 0,
-    "saved_at": 1798814832.0487165
+    "cool_until": 1798859943.1511333,
+    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
+    "fail_level": 4,
+    "saved_at": 1798858142.6518872
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@64.137.10.153:5803": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798814916.0265527,
-    "cool_reason": "HTTP 502 {\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/\",\"",
-    "fail_level": 0,
-    "saved_at": 1798814871.0265563
+    "cool_until": 1798861776.8799942,
+    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
+    "fail_level": 4,
+    "saved_at": 1798859970.543204
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@64.137.10.153:5803": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798814933.459474,
-    "cool_reason": "HTTPSConnectionPool(host='tikfames.com', port=443): Read timed out. (read timeout=10.0)",
-    "fail_level": 0,
-    "saved_at": 1798814888.4594824
+    "cool_until": 1798861755.7536519,
+    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
+    "fail_level": 4,
+    "saved_at": 1798859948.6647286
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@104.239.107.47:5699": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798814979.0518284,
-    "cool_reason": "HTTPSConnectionPool(host='tikfollowers.com', port=443): Read timed out. (read timeout=10.0)",
-    "fail_level": 0,
-    "saved_at": 1798814934.051837
+    "cool_until": 1798863580.2769077,
+    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
+    "fail_level": 4,
+    "saved_at": 1798861778.1937256
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@104.164.49.38:7693": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798814933.492473,
-    "cool_reason": "HTTPSConnectionPool(host='tikfames.com', port=443): Read timed out. (read timeout=10.0)",
-    "fail_level": 0,
-    "saved_at": 1798814888.4924767
+    "cool_until": 1798861756.3684106,
+    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
+    "fail_level": 4,
+    "saved_at": 1798859948.6276429
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@23.229.19.94:8689": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798815035.2656639,
-    "cool_reason": "HTTPSConnectionPool(host='tikfollowers.com', port=443): Read timed out. (read timeout=10.0)",
-    "fail_level": 0,
-    "saved_at": 1798814990.26567
+    "cool_until": 1798865393.1941428,
+    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
+    "fail_level": 4,
+    "saved_at": 1798863588.4189446
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@104.164.49.38:7693": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798814922.7828188,
-    "cool_reason": "HTTPSConnectionPool(host='tikfollowers.com', port=443): Read timed out. (read timeout=10.0)",
-    "fail_level": 0,
-    "saved_at": 1798814877.7828255
+    "cool_until": 1798861773.6307547,
+    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
+    "fail_level": 4,
+    "saved_at": 1798859970.332739
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@23.26.71.145:5628": {
-    "token": "t1.t3d706d76.tools.tqyvv8.DxAwFDSwNxIIGaVkzPK48ZvQgdxGKIAY47EF6II8fPw",
-    "expires_at": 1798816665.063924,
-    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
+    "token": "",
+    "expires_at": 0.0,
+    "sitekey": "",
     "cookies": {},
-    "cool_until": 0.0,
-    "cool_reason": "",
-    "fail_level": 0,
-    "saved_at": 1798814925.0639293
+    "cool_until": 1798863587.1161537,
+    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
+    "fail_level": 4,
+    "saved_at": 1798861778.266772
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@23.26.71.145:5628": {
-    "token": "t1.d1.tools.tqyvvj.uTsEqpVdVVcp6ehf2uWXh0T0joF0SZxXTf00j5rA9Cc",
-    "expires_at": 1798816675.32605,
-    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
+    "token": "",
+    "expires_at": 0.0,
+    "sitekey": "",
     "cookies": {},
-    "cool_until": 0.0,
-    "cool_reason": "",
-    "fail_level": 0,
-    "saved_at": 1798814935.3260572
+    "cool_until": 1798863559.602304,
+    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
+    "fail_level": 4,
+    "saved_at": 1798861757.9918795
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@104.239.107.47:5699": {
-    "token": "t1.d1.tools.tqyvvj.5Ny4PZXELSXn0p-1qm3p4Okwql26Az7z1sU0-QJNG3U",
-    "expires_at": 1798816675.450682,
-    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
+    "token": "",
+    "expires_at": 0.0,
+    "sitekey": "",
     "cookies": {},
-    "cool_until": 0.0,
-    "cool_reason": "",
-    "fail_level": 0,
-    "saved_at": 1798814935.4506857
+    "cool_until": 1798863569.7310708,
+    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
+    "fail_level": 4,
+    "saved_at": 1798861757.9069755
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@2.57.20.2:6983": {
-    "token": "t1.t3d706d76.tools.tqyvyc.l52s2Sl82NRCzJ3p5q6FjD7N-4Ah_m7t5w9hD1l1EDA",
-    "expires_at": 1798816776.5075994,
-    "sitekey": "0x4AAAAAAG_jpXIdDZYT0yVP",
+    "token": "",
+    "expires_at": 0.0,
+    "sitekey": "",
     "cookies": {},
-    "cool_until": 0.0,
-    "cool_reason": "",
-    "fail_level": 0,
-    "saved_at": 1798815036.5076034
+    "cool_until": 1798865395.099852,
+    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
+    "fail_level": 4,
+    "saved_at": 1798863588.5545583
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@23.229.19.94:8689": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798814764.0235243,
-    "cool_reason": "HTTPSConnectionPool(host='tikfames.com', port=443): Read timed out. (read timeout=10.0)",
-    "fail_level": 0,
-    "saved_at": 1798814719.0235295
+    "cool_until": 1798865380.5154364,
+    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
+    "fail_level": 4,
+    "saved_at": 1798863571.3014884
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@2.57.20.2:6983": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798814763.9924862,
-    "cool_reason": "HTTPSConnectionPool(host='tikfames.com', port=443): Read timed out. (read timeout=10.0)",
-    "fail_level": 0,
-    "saved_at": 1798814718.992494
+    "cool_until": 1798865375.2691076,
+    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
+    "fail_level": 4,
+    "saved_at": 1798863571.642244
   },
   "https://tikfollowers.com|http://eukpybun:5yh7z0y5s5c4@198.154.89.151:6242": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798814809.619399,
-    "cool_reason": "HTTPSConnectionPool(host='tikfollowers.com', port=443): Read timed out. (read timeout=10.0)",
-    "fail_level": 0,
-    "saved_at": 1798814764.6194057
+    "cool_until": 1798857551.620014,
+    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
+    "fail_level": 3,
+    "saved_at": 1798856348.0185661
   },
   "https://tikfames.com|http://eukpybun:5yh7z0y5s5c4@198.154.89.151:6242": {
     "token": "",
     "expires_at": 0.0,
     "sitekey": "",
     "cookies": {},
-    "cool_until": 1798814820.0938687,
-    "cool_reason": "HTTPSConnectionPool(host='tikfames.com', port=443): Read timed out. (read timeout=10.0)",
-    "fail_level": 0,
-    "saved_at": 1798814775.093875
+    "cool_until": 1798857553.5851505,
+    "cool_reason": "Cloudflare WAF chặn /api/token (403 HTML)",
+    "fail_level": 3,
+    "saved_at": 1798856339.8547664
   }
 }

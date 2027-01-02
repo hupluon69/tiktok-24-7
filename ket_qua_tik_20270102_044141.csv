@@ -1,0 +1,6 @@
+﻿kind,provider,username,aweme_id,base_fl,cur_fl,delta_fl,api_total,real_total,requests_ok,note
+follow,TikFollowers,knguyen308,,1224,1353,129,0,129,0,Chờ 30m07s
+follow,TikFames,knguyen308,,1224,1353,129,0,129,0,Chờ 30m09s
+follow,Leofame,knguyen308,,1224,1353,129,20,129,1,Cooldown
+like,TikFollowers,knguyen308,7642750193045212424,491,485,-6,0,0,0,Chờ 30m05s
+like,TikFames,knguyen308,7642750193045212424,491,485,-6,0,0,0,Chờ 30m10s
